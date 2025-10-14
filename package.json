@@ -1,7 +1,7 @@
 {
   "name": "@fullstackcolombia/roseselect",
   "private": false,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "type": "module",
   "description": "A beautiful React component for azimuth angle selection with radar-style interface and multiple themes. No Tailwind CSS required - includes all styles pre-compiled.",
   "main": "dist/index.js",

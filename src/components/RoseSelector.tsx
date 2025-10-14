@@ -529,7 +529,7 @@ export default function RoseSelector ({
       >
         <div className='h-10 mb-4 flex items-center justify-center'>
           {tooltip.visible && (
-            <div className='flex items-center gap-2 dark:bg-slate-700-50 text-teal-800 dark:text-teal-300 text-xs font-medium px-4 py-2 rounded-full shadow-inner tooltip-animation border border-teal-200-50 dark:border-slate-600-50'>
+            <div className='flex items-center gap-2 dark:bg-slate-700-opacity50 text-teal-800 dark:text-teal-300 text-xs font-medium px-4 py-2 rounded-full shadow-inner tooltip-animation border border-teal-200-opacity50 dark:border-slate-600-opacity50'>
               <svg
                 xmlns='http://www.w3.org/2000/svg'
                 width='14'
@@ -554,7 +554,7 @@ export default function RoseSelector ({
 
         <div
           onContextMenu={handleContextMenu}
-          className='w-full max-w-xs mx-auto rounded-full p-2 dark:bg-slate-900-50 transition-colors duration-300'
+          className='w-full max-w-xs mx-auto rounded-full p-2 dark:bg-slate-900-opacity50 transition-colors duration-300'
         >
           {isToneLoaded ? (
             <RoseSelectorInner

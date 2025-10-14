@@ -24,7 +24,7 @@ export default function MenuUI ({
   }
   return (
     <div
-      className={`bg-white dark:bg-slate-800 rounded-lg shadow-2xl dark:shadow-black-50 p-2 min-w-240 z-50 border border-gray-200 dark:border-slate-700 ${
+      className={`bg-white dark:bg-slate-800 rounded-lg shadow-2xl dark:shadow-black-opacity50 p-2 min-w-240px z-50 border border-gray-200 dark:border-slate-700 ${
         !isSubmenu ? 'context-menu-animation' : ''
       }`}
       onMouseLeave={() => setActiveSubmenuIndex(null)}
@@ -52,7 +52,7 @@ export default function MenuUI ({
           if (action.type === 'input') {
             const inputAction = action as ActionInput
             return (
-              <li key={index} className='px-3 py-1-5'>
+              <li key={index} className='px-3 py-1point5'>
                 <div className='flex items-center justify-between gap-3'>
                   <div className='flex items-center gap-3 text-sm font-medium text-gray-700 dark:text-slate-200'>
                     {inputAction.icon}
@@ -67,7 +67,7 @@ export default function MenuUI ({
                     onChange={inputAction.onChange}
                     onClick={e => e.stopPropagation()}
                     onKeyDown={e => e.stopPropagation()}
-                    className='w-20 p-1 text-right bg-gray-100 dark:bg-slate-900-50 rounded-md text-sm text-gray-800 dark:text-slate-100 border border-gray-300 dark:border-slate-600 focus:ring-2 focus:ring-teal-400 focus:outline-none'
+                    className='w-20 p-1 text-right bg-gray-100 dark:bg-slate-900-opacity50 rounded-md text-sm text-gray-800 dark:text-slate-100 border border-gray-300 dark:border-slate-600 focus:ring-2 focus:ring-teal-400 focus:outline-none'
                   />
                 </div>
               </li>
@@ -78,7 +78,7 @@ export default function MenuUI ({
             onClick: () => handleActionClick(action),
             disabled: 'disabled' in action ? action.disabled : false,
             className:
-              'w-full flex items-center justify-between gap-3 px-3 py-2 text-sm font-medium text-left text-gray-700 dark:text-slate-200 rounded-md hover:bg-gray-100 dark:hover:bg-slate-700-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent dark:disabled:hover:bg-transparent transition-colors'
+              'w-full flex items-center justify-between gap-3 px-3 py-2 text-sm font-medium text-left text-gray-700 dark:text-slate-200 rounded-md hover:bg-gray-100 dark:hover:bg-slate-700-opacity50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent dark:disabled:hover:bg-transparent transition-colors'
           }
 
           let iconContent
