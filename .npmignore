@@ -1,0 +1,25 @@
+# Development files
+src/main.tsx
+src/App.tsx
+index.html
+vite.config.ts
+tsconfig.node.json
+tsconfig.app.json
+eslint.config.js
+
+# Development dependencies and configs
+.vscode/
+.git/
+node_modules/
+*.log
+.DS_Store
+.env*
+
+# Build artifacts (keep only dist/)
+public/
+
+# Testing and development
+*.test.*
+*.spec.*
+__tests__/
+coverage/
