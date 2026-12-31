@@ -13,6 +13,7 @@ npm install @fullstackcolombia/roseselect
 ```tsx
 import React, { useState } from 'react';
 import { RoseSelector } from '@fullstackcolombia/roseselect';
+import '@fullstackcolombia/roseselect/dist/roseselect.css';
 
 function App() {
   const [selectedAngles, setSelectedAngles] = useState<number[]>([]);
@@ -35,7 +36,7 @@ export default App;
 
 ## ✅ ¿Necesito Tailwind CSS?
 
-**NO.** El componente incluye todos los estilos CSS necesarios pre-compilados. Los estilos se importan automáticamente cuando importas el componente.
+**NO.** El componente incluye todos los estilos CSS necesarios pre-compilados. Solo tienes que importar su hoja de estilos una vez, como en el ejemplo anterior.
 
 ## 🎨 Estilos Incluidos
 
@@ -48,31 +49,19 @@ El componente incluye:
 - ✅ Modo oscuro
 - ✅ Estados de hover, focus, disabled
 
-## 🔧 Configuración Manual (Opcional)
-
-Si por alguna razón necesitas importar los estilos manualmente:
-
-```tsx
-// Importación manual de estilos
-import '@fullstackcolombia/roseselect/dist/roseselect.css';
-import { RoseSelector } from '@fullstackcolombia/roseselect';
-```
-
 ## 📦 Archivos Incluidos
 
 Cuando instalas el paquete, obtienes:
 - `index.es.js` - Módulo ES6
 - `index.umd.js` - Módulo UMD para browsers
 - `roseselect.css` - Estilos pre-compilados
-- `index.d.ts` - Tipos TypeScript
 
 ## 🌐 Compatibilidad
 
-- ✅ React 18+
+- ✅ React 19
 - ✅ Proyectos con Vite
 - ✅ Proyectos con Webpack
-- ✅ Proyectos con Next.js
-- ✅ Proyectos sin bundler (CDN)
+- ✅ Proyectos con Next.js, cargándolo con `dynamic` y `ssr: false`
 - ✅ Proyectos con Create React App
 - ✅ Proyectos TypeScript y JavaScript
 
@@ -81,6 +70,7 @@ Cuando instalas el paquete, obtienes:
 ```tsx
 import React, { useState } from 'react';
 import { RoseSelector } from '@fullstackcolombia/roseselect';
+import '@fullstackcolombia/roseselect/dist/roseselect.css';
 
 const MyApp: React.FC = () => {
   const [windDirections, setWindDirections] = useState<number[]>([]);
@@ -133,8 +123,7 @@ export default MyApp;
 
 ## 💡 Notas Importantes
 
-1. **Los estilos son automáticos** - No necesitas configurar nada adicional
-2. **Sin conflictos** - Los estilos están encapsulados y no afectarán el resto de tu aplicación
-3. **Optimizado** - El CSS está minificado y optimizado para producción
+1. **Importa la hoja de estilos** - Basta con hacerlo una vez en tu aplicación
+2. **Clases globales** - La hoja usa nombres como los de Tailwind (`.fixed`, `.relative`) y se aplican a toda la página
+3. **Ligero** - La hoja de estilos pesa menos de 7 kB
 4. **Responsive** - Funciona en todos los tamaños de pantalla
-5. **Accesible** - Incluye todos los estados necesarios para accesibilidad

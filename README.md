@@ -6,9 +6,13 @@ A beautiful and highly customizable React component for azimuth angle selection 
 ![License](https://img.shields.io/npm/l/@fullstackcolombia/roseselect)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue)
 
-<div align="center">
-  <img src="https://fullstackcolombia.com/example/roseselect.png" alt="RoseSelector Component Preview" width="300" />
-</div>
+![RoseSelector with the light theme at 15° and the matrix theme at 5°](https://raw.githubusercontent.com/fullstackcolombia/roseselect/main/docs/preview.png)
+
+## 🎮 DEMO
+
+Try it in your browser: **[probar-plugins.vercel.app/roseselect](https://probar-plugins.vercel.app/roseselect)**
+
+Click or drag over the sectors, click the outer edge to select a quadrant and right-click for the menu.
 
 ## 🚀 Features
 
@@ -16,7 +20,7 @@ A beautiful and highly customizable React component for azimuth angle selection 
 - 🎨 7 predefined themes (light, dark, forest, ocean, sunset, matrix, solarized)
 - 🔊 Optional sound effects with Tone.js
 - 📱 Responsive design
-- ⌨️ Full accessibility
+- 🖱️ Click, drag, quadrant and select-all, plus a context menu
 - 🎯 Configurable intervals (5°, 15°, or 30°)
 - 🧭 Customizable north offset
 - 💾 Data copy functionality
@@ -38,24 +42,20 @@ pnpm add @fullstackcolombia/roseselect
 
 ### 🎨 Style Imports
 
-Component styles are automatically included when importing the component. However, if you need to import them manually, you can do so like this:
+Import the stylesheet once in your app, for example in your entry file:
 
 ```tsx
-// Styles are automatically imported with the component
-import { RoseSelector } from '@fullstackcolombia/roseselect'
-
-// Or import manually if needed
 import '@fullstackcolombia/roseselect/dist/roseselect.css'
 ```
 
-**Note:** This component includes all necessary CSS styles without depending on Tailwind CSS in your project. The styles are pre-compiled and optimized.
+**Note:** The styles are pre-compiled, so your project does not need Tailwind CSS.
 
 ## 🎯 Basic Usage
 
 ```tsx
 import React, { useState } from 'react'
 import { RoseSelector } from '@fullstackcolombia/roseselect'
-// CSS is automatically imported
+import '@fullstackcolombia/roseselect/dist/roseselect.css'
 
 function App() {
   const [selectedAngles, setSelectedAngles] = useState<number[]>([])
@@ -77,7 +77,7 @@ The simplest use of the component with default configuration.
 ```tsx
 import React, { useState } from 'react'
 import { RoseSelector } from '@fullstackcolombia/roseselect'
-// CSS styles are automatically included
+import '@fullstackcolombia/roseselect/dist/roseselect.css'
 
 function BasicExample() {
   const [selectedAngles, setSelectedAngles] = useState<number[]>([])
@@ -105,7 +105,7 @@ Perfect for night navigation applications or astronomical interfaces.
 ```tsx
 import React, { useState } from 'react'
 import { RoseSelector } from '@fullstackcolombia/roseselect'
-// All styles including dark theme are automatically imported
+import '@fullstackcolombia/roseselect/dist/roseselect.css'
 
 function DarkThemeExample() {
   const [windDirections, setWindDirections] = useState<number[]>([])
@@ -146,7 +146,7 @@ Ideal for science fiction applications or gaming.
 ```tsx
 import React, { useState } from 'react'
 import { RoseSelector } from '@fullstackcolombia/roseselect'
-// Matrix theme styles are included automatically
+import '@fullstackcolombia/roseselect/dist/roseselect.css'
 
 function MatrixThemeExample() {
   const [radarSectors, setRadarSectors] = useState<number[]>([])
@@ -195,7 +195,7 @@ Perfect for maritime and navigation applications.
 ```tsx
 import React, { useState } from 'react'
 import { RoseSelector, ThemeType } from '@fullstackcolombia/roseselect'
-// Ocean theme styles automatically imported
+import '@fullstackcolombia/roseselect/dist/roseselect.css'
 
 function NauticalExample() {
   const [compassBearing, setCompassBearing] = useState<number[]>([])
@@ -265,7 +265,7 @@ Complete example showing all advanced component features.
 ```tsx
 import React, { useState, useEffect } from 'react'
 import { RoseSelector, ThemeType } from '@fullstackcolombia/roseselect'
-// All component styles are automatically included
+import '@fullstackcolombia/roseselect/dist/roseselect.css'
 
 function AdvancedExample() {
   const [selectedAngles, setSelectedAngles] = useState<number[]>([])
@@ -462,6 +462,8 @@ function AdvancedExample() {
 | `initialTheme` | `ThemeType` | `'light'` | Initial component theme |
 | `initialInterval` | `number` | `15` | Initial interval in degrees (5, 15, or 30) |
 
+`initialTheme` and `initialInterval` are read only on the first render. To change them later, give the component a new `key`.
+
 ## 🎨 Available Themes
 
 - **light**: Light theme for daytime use
@@ -474,7 +476,7 @@ function AdvancedExample() {
 
 ## 🔊 Audio Features
 
-The component includes optional sound effects using Tone.js:
+The component plays sound effects with [Tone.js](https://tonejs.github.io), which it loads from cdnjs.cloudflare.com the first time. It needs that script to appear, so allow the domain in your Content Security Policy:
 
 - Click sounds when selecting elements
 - Swoosh effects for group actions
@@ -495,8 +497,9 @@ This component works standalone without requiring Tailwind CSS in your project:
 
 - ✅ All styles are pre-compiled and included
 - ✅ No external CSS dependencies
-- ✅ Works with any React setup
-- ✅ Compatible with Create React App, Vite, Next.js, etc.
+- ✅ Works with React 19 and bundlers such as Vite
+
+The component runs only in the browser: in Next.js, load it with `dynamic` and `ssr: false` from a Client Component.
 
 For projects without any styling framework, see our [No Tailwind Setup Guide](docs/NO-TAILWIND-SETUP.md).
 
