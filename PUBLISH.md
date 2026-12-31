@@ -51,7 +51,9 @@ npm publish
 ```
 dist/
 ├── index.es.js         # Módulo ES
+├── index.cjs           # Módulo CommonJS
 ├── index.umd.js        # Módulo UMD
+├── roseselect.css      # Estilos
 ├── index.d.ts          # Tipos TypeScript
 ├── components/         # Tipos de componentes
 └── *.map              # Source maps

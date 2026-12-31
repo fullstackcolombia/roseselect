@@ -7,17 +7,22 @@ import { resolve } from "path";
 export default defineConfig(({ mode }) => {
   if (mode === "lib") {
     return {
-      plugins: [react()], // Remove tailwindcss plugin for lib build
+      // The classic JSX transform only needs `react`, so one build works with React 18 and 19.
+      // The automatic one would bundle or require a jsx-runtime tied to a single version.
+      esbuild: { jsx: "transform", jsxInject: 'import React from "react"' },
+      publicDir: false,
       build: {
         lib: {
-          entry: resolve(__dirname, "src/index.ts"),
+          entry: resolve(__dirname, "src/lib.ts"),
           name: "RoseSelect",
-          fileName: (format) => `index.${format}.js`,
-          formats: ["es", "umd"],
+          fileName: (format) =>
+            format === "cjs" ? "index.cjs" : `index.${format}.js`,
+          formats: ["es", "cjs", "umd"],
         },
         rollupOptions: {
           external: ["react", "react-dom"],
           output: {
+            banner: '"use client";',
             globals: {
               react: "React",
               "react-dom": "ReactDOM",

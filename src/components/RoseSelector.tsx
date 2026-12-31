@@ -1,12 +1,19 @@
+/**
+ * Compass rose to select azimuth angles. Renders a placeholder until it mounts: the drawing depends
+ * on trigonometry whose last decimals vary between engines, which would break hydration.
+ */
 import { useEffect, useRef, useState } from 'react'
 import ContextMenu from './ContextMenu'
 import RoseSelectorInner from './RoseSelectorInner'
-import type { ThemeType, TTone } from './types'
+import type { ThemeType, TTone } from './types.js'
 import {
   colors_simplified,
   themeDetails,
   themePreviewColors
 } from './constants'
+
+const TONE_URL =
+  'https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js'
 
 declare global {
   interface Window {
@@ -29,7 +36,8 @@ export default function RoseSelector ({
     useState<number>(initialInterval)
   const [azimuths, setAzimuths] = useState<number[]>([])
   const [checkedState, setCheckedState] = useState<boolean[]>([])
-  const [isToneLoaded, setIsToneLoaded] = useState(!!window.Tone)
+  const [isToneLoaded, setIsToneLoaded] = useState(false)
+  const [isMounted, setIsMounted] = useState(false)
   const [isMuted, setIsMuted] = useState(false)
   const sounds = useRef<{
     tick: InstanceType<TTone['MembraneSynth']> | null
@@ -76,12 +84,23 @@ export default function RoseSelector ({
   }, [theme, fontOption])
 
   useEffect(() => {
-    if (!window.Tone) {
-      const script = document.createElement('script')
-      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js'
-      script.onload = () => setIsToneLoaded(true)
+    setIsMounted(true)
+    if (window.Tone) {
+      setIsToneLoaded(true)
+      return
+    }
+    // Shared by every instance. If it cannot load, the component works without sound.
+    let script = document.querySelector<HTMLScriptElement>(
+      `script[src="${TONE_URL}"]`
+    )
+    if (!script) {
+      script = document.createElement('script')
+      script.src = TONE_URL
       document.head.appendChild(script)
     }
+    const handleLoad = () => setIsToneLoaded(true)
+    script.addEventListener('load', handleLoad)
+    return () => script.removeEventListener('load', handleLoad)
   }, [])
 
   const initializeSounds = async () => {
@@ -522,7 +541,7 @@ export default function RoseSelector ({
     }
   ]
   return (
-    <div>
+    <div className='rose-selector'>
       <div
         className='w-full max-w-lg mx-auto p-6 sm:p-8 transition-colors duration-300'
         onMouseDown={initializeSounds}
@@ -556,7 +575,7 @@ export default function RoseSelector ({
           onContextMenu={handleContextMenu}
           className='w-full max-w-xs mx-auto rounded-full p-2 dark:bg-slate-900-opacity50 transition-colors duration-300'
         >
-          {isToneLoaded ? (
+          {isMounted ? (
             <RoseSelectorInner
               theme={theme}
               azimuths={azimuths}

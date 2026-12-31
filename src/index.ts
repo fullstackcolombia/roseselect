@@ -1,8 +1,5 @@
 // Main exports
-export { default as RoseSelector } from "./components/RoseSelector";
-
-// Import CSS styles - this ensures they're included in the bundle
-import "./styles.css";
+export { default as RoseSelector } from "./components/RoseSelector.js";
 
 // Export types for TypeScript users
 export type {
@@ -14,11 +11,11 @@ export type {
   TTone,
   ActionItem,
   Action,
-} from "./components/types";
+} from "./components/types.js";
 
 // Export constants that might be useful for developers
 export {
   colors_simplified,
   themeDetails,
   themePreviewColors,
-} from "./components/constants";
+} from "./components/constants.js";

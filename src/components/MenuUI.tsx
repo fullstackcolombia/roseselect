@@ -6,6 +6,21 @@ type MenuUIProps = {
   isSubmenu?: boolean
   closeMenu?: () => void
 }
+const SCREEN_MARGIN = 8
+
+/** Moves a submenu up when it would end below the screen, where it could not be reached. */
+const keepOnScreen = (submenu: HTMLDivElement | null) => {
+  if (!submenu) return
+  submenu.style.marginTop = ''
+  const { top } = submenu.getBoundingClientRect()
+  // offsetHeight ignores the scale of the opening animation.
+  const overflow = top + submenu.offsetHeight + SCREEN_MARGIN - window.innerHeight
+  if (overflow > 0) {
+    const margin = parseFloat(getComputedStyle(submenu).marginTop) || 0
+    submenu.style.marginTop = `${margin - Math.min(overflow, top)}px`
+  }
+}
+
 export default function MenuUI ({
   actions,
   isSubmenu = false,
@@ -149,7 +164,10 @@ export default function MenuUI ({
               {activeSubmenuIndex === index &&
                 'submenu' in action &&
                 action.submenu && (
-                  <div className='absolute left-full top-0 -mt-3 ml-1 context-menu-animation'>
+                  <div
+                    ref={keepOnScreen}
+                    className='absolute left-full top-0 -mt-3 ml-1 context-menu-animation'
+                  >
                     <MenuUI
                       actions={action.submenu}
                       isSubmenu={true}

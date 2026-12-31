@@ -5,6 +5,8 @@ A beautiful and highly customizable React component for azimuth angle selection 
 ![Version](https://img.shields.io/npm/v/@fullstackcolombia/roseselect)
 ![License](https://img.shields.io/npm/l/@fullstackcolombia/roseselect)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue)
+![React](https://img.shields.io/badge/React-18%20%7C%2019-61dafb)
+![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
 ![RoseSelector with the light theme at 15° and the matrix theme at 5°](https://raw.githubusercontent.com/fullstackcolombia/roseselect/main/docs/preview.png)
 
@@ -45,17 +47,17 @@ pnpm add @fullstackcolombia/roseselect
 Import the stylesheet once in your app, for example in your entry file:
 
 ```tsx
-import '@fullstackcolombia/roseselect/dist/roseselect.css'
+import '@fullstackcolombia/roseselect/styles.css'
 ```
 
-**Note:** The styles are pre-compiled, so your project does not need Tailwind CSS.
+**Note:** The styles are pre-compiled, so your project does not need Tailwind CSS, and they are scoped to the component. The previous path, `dist/roseselect.css`, still works.
 
 ## 🎯 Basic Usage
 
 ```tsx
 import React, { useState } from 'react'
 import { RoseSelector } from '@fullstackcolombia/roseselect'
-import '@fullstackcolombia/roseselect/dist/roseselect.css'
+import '@fullstackcolombia/roseselect/styles.css'
 
 function App() {
   const [selectedAngles, setSelectedAngles] = useState<number[]>([])
@@ -77,7 +79,7 @@ The simplest use of the component with default configuration.
 ```tsx
 import React, { useState } from 'react'
 import { RoseSelector } from '@fullstackcolombia/roseselect'
-import '@fullstackcolombia/roseselect/dist/roseselect.css'
+import '@fullstackcolombia/roseselect/styles.css'
 
 function BasicExample() {
   const [selectedAngles, setSelectedAngles] = useState<number[]>([])
@@ -105,7 +107,7 @@ Perfect for night navigation applications or astronomical interfaces.
 ```tsx
 import React, { useState } from 'react'
 import { RoseSelector } from '@fullstackcolombia/roseselect'
-import '@fullstackcolombia/roseselect/dist/roseselect.css'
+import '@fullstackcolombia/roseselect/styles.css'
 
 function DarkThemeExample() {
   const [windDirections, setWindDirections] = useState<number[]>([])
@@ -146,7 +148,7 @@ Ideal for science fiction applications or gaming.
 ```tsx
 import React, { useState } from 'react'
 import { RoseSelector } from '@fullstackcolombia/roseselect'
-import '@fullstackcolombia/roseselect/dist/roseselect.css'
+import '@fullstackcolombia/roseselect/styles.css'
 
 function MatrixThemeExample() {
   const [radarSectors, setRadarSectors] = useState<number[]>([])
@@ -195,7 +197,7 @@ Perfect for maritime and navigation applications.
 ```tsx
 import React, { useState } from 'react'
 import { RoseSelector, ThemeType } from '@fullstackcolombia/roseselect'
-import '@fullstackcolombia/roseselect/dist/roseselect.css'
+import '@fullstackcolombia/roseselect/styles.css'
 
 function NauticalExample() {
   const [compassBearing, setCompassBearing] = useState<number[]>([])
@@ -265,7 +267,7 @@ Complete example showing all advanced component features.
 ```tsx
 import React, { useState, useEffect } from 'react'
 import { RoseSelector, ThemeType } from '@fullstackcolombia/roseselect'
-import '@fullstackcolombia/roseselect/dist/roseselect.css'
+import '@fullstackcolombia/roseselect/styles.css'
 
 function AdvancedExample() {
   const [selectedAngles, setSelectedAngles] = useState<number[]>([])
@@ -476,7 +478,7 @@ function AdvancedExample() {
 
 ## 🔊 Audio Features
 
-The component plays sound effects with [Tone.js](https://tonejs.github.io), which it loads from cdnjs.cloudflare.com the first time. It needs that script to appear, so allow the domain in your Content Security Policy:
+The component plays sound effects with [Tone.js](https://tonejs.github.io), which it loads from cdnjs.cloudflare.com the first time. If your Content Security Policy or the network blocks it, the component works without sound:
 
 - Click sounds when selecting elements
 - Swoosh effects for group actions
@@ -497,11 +499,11 @@ This component works standalone without requiring Tailwind CSS in your project:
 
 - ✅ All styles are pre-compiled and included
 - ✅ No external CSS dependencies
-- ✅ Works with React 19 and bundlers such as Vite
+- ✅ Works with React 18 and 19, Vite and Next.js
 
-The component runs only in the browser: in Next.js, load it with `dynamic` and `ssr: false` from a Client Component.
+In the Next.js App Router, use it from a Client Component (`'use client'`), because `setOptions` is a function.
 
-For projects without any styling framework, see our [No Tailwind Setup Guide](docs/NO-TAILWIND-SETUP.md).
+For projects without any styling framework, see our [No Tailwind Setup Guide](docs/NO-TAILWIND-SETUP.md) (in Spanish). Version history: [CHANGELOG.md](https://github.com/fullstackcolombia/roseselect/blob/main/CHANGELOG.md).
 
 ## 🤝 Contributing
 

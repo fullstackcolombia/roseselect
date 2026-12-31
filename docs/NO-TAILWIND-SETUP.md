@@ -13,7 +13,7 @@ npm install @fullstackcolombia/roseselect
 ```tsx
 import React, { useState } from 'react';
 import { RoseSelector } from '@fullstackcolombia/roseselect';
-import '@fullstackcolombia/roseselect/dist/roseselect.css';
+import '@fullstackcolombia/roseselect/styles.css';
 
 function App() {
   const [selectedAngles, setSelectedAngles] = useState<number[]>([]);
@@ -53,15 +53,17 @@ El componente incluye:
 
 Cuando instalas el paquete, obtienes:
 - `index.es.js` - Módulo ES6
+- `index.cjs` - Módulo CommonJS
 - `index.umd.js` - Módulo UMD para browsers
-- `roseselect.css` - Estilos pre-compilados
+- `roseselect.css` - Estilos pre-compilados (`@fullstackcolombia/roseselect/styles.css`)
+- `index.d.ts` - Tipos TypeScript
 
 ## 🌐 Compatibilidad
 
-- ✅ React 19
+- ✅ React 18 y 19
 - ✅ Proyectos con Vite
 - ✅ Proyectos con Webpack
-- ✅ Proyectos con Next.js, cargándolo con `dynamic` y `ssr: false`
+- ✅ Proyectos con Next.js, desde un Client Component (`'use client'`)
 - ✅ Proyectos con Create React App
 - ✅ Proyectos TypeScript y JavaScript
 
@@ -70,7 +72,7 @@ Cuando instalas el paquete, obtienes:
 ```tsx
 import React, { useState } from 'react';
 import { RoseSelector } from '@fullstackcolombia/roseselect';
-import '@fullstackcolombia/roseselect/dist/roseselect.css';
+import '@fullstackcolombia/roseselect/styles.css';
 
 const MyApp: React.FC = () => {
   const [windDirections, setWindDirections] = useState<number[]>([]);
@@ -124,6 +126,6 @@ export default MyApp;
 ## 💡 Notas Importantes
 
 1. **Importa la hoja de estilos** - Basta con hacerlo una vez en tu aplicación
-2. **Clases globales** - La hoja usa nombres como los de Tailwind (`.fixed`, `.relative`) y se aplican a toda la página
-3. **Ligero** - La hoja de estilos pesa menos de 7 kB
+2. **Sin conflictos** - Los estilos solo se aplican dentro del componente
+3. **Ligero** - La hoja de estilos pesa menos de 8 kB
 4. **Responsive** - Funciona en todos los tamaños de pantalla
